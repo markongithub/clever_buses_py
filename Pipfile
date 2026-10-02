@@ -11,9 +11,10 @@ black = "*"
 jupyter = "*"
 plotly-express = "*"
 sortedcontainers = "*"
+pytz = "*"
 
 [dev-packages]
 black = "*"
 
 [requires]
-python_version = "3.13"
+python_version = "3.14"

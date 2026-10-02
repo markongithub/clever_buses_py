@@ -26,8 +26,8 @@ def format_time(whatever_time):
 
 
 def is_state_fair_hours(timestamp):
-    if timestamp.year != 2025:
-        raise ValueError("this script is hard-coded for 2025 data, sorry")
+    if timestamp.year != 2026:
+        raise ValueError("this script is hard-coded for 2026 data, sorry")
     if timestamp.month not in [8, 9]:
         return False
     if timestamp.month == 8 and timestamp.day < 20:

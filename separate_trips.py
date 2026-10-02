@@ -8,7 +8,7 @@ import nearest_stop
 input_file = sys.argv[1]
 output_file = sys.argv[2]
 df = pd.read_parquet(input_file)
-stop_index = nearest_stop.StopIndex(sys.argv[3])
+stop_index = None # nearest_stop.StopIndex(sys.argv[3])
 
 current_trip = None
 started_at = None
@@ -23,7 +23,7 @@ for name, group in df.groupby("id"):
         # Both op and rt seem to get reset randomly. These elements form what I
         # think is the unique ID of a trip.
         this_trip = {k: row.get(k) for k in ["fs", "dd", "pid", "run", "bid", "id", "rt"]}
-        this_stop_maybe = stop_index.find_stop(float(row["lat"]), float(row["lon"]))
+        this_stop_maybe = None # stop_index.find_stop(float(row["lat"]), float(row["lon"]))
         if this_stop_maybe:
             stop_name = this_stop_maybe
         else:
